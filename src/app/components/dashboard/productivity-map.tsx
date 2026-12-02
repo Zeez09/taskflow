@@ -55,7 +55,7 @@ export default function ProductivityMap() {
           </div>
 
           {/* Contribution grid */}
-          <div className="grid flex-1 grid-flow-col grid-rows-7 grid-cols-[repeat(14,minmax(0,1fr))] gap-2 mt-4">
+          <div className="grid flex-1 grid-flow-col grid-rows-7 grid-cols-14 gap-2 mt-4">
             {weeks.flatMap((week, weekIndex) =>
               week.map((item, dayIndex) => {
                 if (!item) {
