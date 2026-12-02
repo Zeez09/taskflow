@@ -1,4 +1,3 @@
-
 "use client";
 
 const productivityData = Array.from({ length: 91 }, (_, index) => {
@@ -13,11 +12,12 @@ const productivityData = Array.from({ length: 91 }, (_, index) => {
 });
 
 function getActivityColor(tasks: number) {
-  if (tasks === 0) return "bg-zinc-100 dark:bg-zinc-800";
-  if (tasks <= 2) return "bg-purple-200 dark:bg-purple-950";
-  if (tasks <= 4) return "bg-purple-400 dark:bg-purple-800";
-  if (tasks <= 6) return "bg-purple-600 dark:bg-purple-600";
-  return "bg-purple-800 dark:bg-purple-400";
+  if (tasks === 0) return "bg-gray-50 opacity-30 dark:bg-zinc-800";
+  if (tasks <= 2) return "bg-purple-50 dark:bg-purple-950/50";
+  if (tasks <= 4) return "bg-purple-100 dark:bg-purple-900/60";
+  if (tasks <= 6) return "bg-purple-200 dark:bg-purple-800/70";
+
+  return "bg-purple-300 dark:bg-purple-700";
 }
 
 export default function ProductivityMap() {
@@ -55,7 +55,7 @@ export default function ProductivityMap() {
           </div>
 
           {/* Contribution grid */}
-          <div className="grid flex-1 grid-flow-col grid-rows-7 gap-2">
+          <div className="grid flex-1 grid-flow-col grid-rows-7 grid-cols-[repeat(14,minmax(0,1fr))] gap-2 mt-4">
             {weeks.flatMap((week, weekIndex) =>
               week.map((item, dayIndex) => {
                 if (!item) {
@@ -80,7 +80,7 @@ export default function ProductivityMap() {
                     )}`}
                     className={`aspect-square min-w-0 rounded-sm ${getActivityColor(
                       item.tasks
-                    )} transition-opacity hover:opacity-70`}
+                    )} transition-opacity hover:cursor-pointer`}
                   />
                 );
               })
